@@ -1,248 +1,35 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Palindrome Math Academy | From Basics to Brilliance</title>
-<meta name="description" content="Palindrome Math Academy: personalised one-on-one tuition, small group sessions, board exam preparation and advanced mathematics for grades 6 to 12, online and offline.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700;800&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
-<style>
-:root{--bg:#190510;--gold:#e8b9a2;--gold2:#c98d76;--cream:#f8e6da;--wine:#7a2038;--x:50%;--y:30%}
-*{box-sizing:border-box;margin:0;padding:0}
-/* Everything scales with the screen, so the page always fills one view */
-html{font-size:clamp(12px,min(1.35vw,2.3vh),28px)}
-body{min-height:100vh;min-height:100dvh;overflow-x:hidden;font-family:'Lato',Arial,sans-serif;color:var(--cream);background:var(--bg);line-height:1.35}
-
-/* ---------- Background layers ---------- */
-.bg{position:fixed;inset:0;z-index:0;background:radial-gradient(ellipse at 12% 8%,#561430 0%,transparent 55%),radial-gradient(ellipse at 92% 96%,#651b37 0%,transparent 50%),var(--bg);animation:glowshift 10s ease-in-out infinite alternate}
-@keyframes glowshift{from{filter:brightness(.9)}to{filter:brightness(1.3)}}
-.spot{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(34rem circle at var(--x) var(--y),rgba(232,185,162,.14),transparent 65%)}
-#net{position:fixed;inset:0;z-index:0;pointer-events:none}
-.frame{position:fixed;inset:.8rem;border:1px solid rgba(201,141,118,.5);z-index:3;pointer-events:none}
-.frame::before,.frame::after{content:"";position:absolute;width:1.6rem;height:1.6rem;border:2px solid var(--gold);animation:corner 3s ease-in-out infinite alternate}
-.frame::before{top:-1px;left:-1px;border-right:0;border-bottom:0}
-.frame::after{bottom:-1px;right:-1px;border-left:0;border-top:0}
-@keyframes corner{from{opacity:.4}to{opacity:1}}
-
-/* ---------- One-screen layout ---------- */
-main{position:relative;z-index:2;min-height:100vh;min-height:100dvh;display:grid;grid-template-columns:1fr 1.2fr;grid-template-rows:1fr auto auto;gap:1.2rem 3rem;padding:2.2rem 3.2rem 1.7rem}
-
-/* ---------- Entrance animations ---------- */
-.r{animation:rise-in .9s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:var(--d,0s)}
-.card.r{animation-name:pop-in}
-@keyframes rise-in{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
-@keyframes pop-in{from{opacity:0;transform:translateY(34px) scale(.93)}to{opacity:1;transform:none}}
-
-/* ---------- Left: hero ---------- */
-.hero{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
-.emblem-wrap{margin-bottom:1.2rem}
-.emblem{position:relative;width:6.8rem;height:6.8rem;border-radius:50%;border:2px solid var(--gold2);background:#2a0a14;display:flex;flex-direction:column;align-items:center;justify-content:center;animation:floaty 5s ease-in-out infinite,glow 3s ease-in-out infinite}
-.emblem::before{content:"";position:absolute;inset:-.7rem;border-radius:50%;border:2px dashed rgba(232,185,162,.65);animation:spin 22s linear infinite}
-.emblem::after{content:"";position:absolute;inset:-1.4rem;border-radius:50%;border:1px solid rgba(232,185,162,.25);animation:ping 3s ease-out infinite}
-.emblem b{font-family:'Playfair Display',Georgia,serif;font-size:3rem;line-height:1;color:var(--gold)}
-.emblem small{font-size:.7rem;letter-spacing:.25em;color:var(--gold);margin-top:.2rem}
-@keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-.55rem)}}
-@keyframes glow{0%,100%{box-shadow:0 0 .6rem rgba(232,185,162,.25)}50%{box-shadow:0 0 2.2rem rgba(232,185,162,.65)}}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes ping{0%{transform:scale(.9);opacity:.8}100%{transform:scale(1.25);opacity:0}}
-.presenting{letter-spacing:.65em;padding-left:.65em;font-size:1.05rem;font-weight:700;color:var(--gold)}
-h1{font-family:'Playfair Display',Georgia,serif;font-weight:800;font-size:min(4.4rem,4.4vw);line-height:1.06;margin:.9rem 0 1rem}
-h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
-h1 .ln span{display:block;background:linear-gradient(100deg,#c98d76 0%,#fbe1d0 25%,#c98d76 50%,#fbe1d0 75%,#c98d76 100%);background-size:200% auto;-webkit-background-clip:text;background-clip:text;color:transparent;animation:line-up 1s cubic-bezier(.2,.8,.2,1) backwards,shine 5s linear infinite}
-h1 .ln:nth-child(1) span{animation-delay:.3s,0s}
-h1 .ln:nth-child(2) span{animation-delay:.55s,0s}
-@keyframes line-up{from{transform:translateY(110%)}to{transform:none}}
-@keyframes shine{to{background-position:200% center}}
-.tagline{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:1.6rem;letter-spacing:.3em;text-transform:uppercase}
-.quote{margin-top:1rem;min-height:1.4em;font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-size:1.85rem;color:var(--gold)}
-.quote .cur{display:inline-block;width:2px;height:1em;background:var(--gold);margin-left:.15rem;vertical-align:-.12em;animation:blink 1s steps(1) infinite}
-@keyframes blink{50%{opacity:0}}
-
-/* ---------- Right: cards + stats ---------- */
-.offer{display:grid;grid-template-rows:1fr auto;gap:1rem}
-.cards{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:1rem}
-.card{position:relative;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding:1rem 1.3rem;border:1px solid rgba(232,185,162,.32);border-radius:1rem;background:linear-gradient(145deg,rgba(122,32,56,.5),rgba(36,8,18,.75));transition:transform .2s ease-out,border-color .3s,box-shadow .3s}
-.card::before{content:"";position:absolute;inset:0;background:radial-gradient(14rem circle at var(--mx,50%) var(--my,50%),rgba(232,185,162,.22),transparent 65%);opacity:0;transition:opacity .3s;pointer-events:none}
-.card:hover{border-color:var(--gold);box-shadow:0 .8rem 2.4rem rgba(0,0,0,.45),0 0 1.6rem rgba(232,185,162,.2)}
-.card:hover::before{opacity:1}
-.no{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:1.2rem;letter-spacing:.2em;color:var(--gold2)}
-.glyph{position:absolute;right:.9rem;bottom:-.9rem;font-family:'Playfair Display',Georgia,serif;font-weight:800;font-size:6.2rem;line-height:1;color:var(--gold);opacity:.1;transition:transform .6s,opacity .4s}
-.card:hover .glyph{transform:rotate(-12deg) scale(1.15);opacity:.22}
-.card h3{position:relative;font-size:1.2rem;font-weight:900;letter-spacing:.04em;text-transform:uppercase;margin:.25rem 0 .3rem}
-.card p{position:relative;font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:1.4rem;line-height:1.2;color:#f3d3c2}
-.stats{position:relative;overflow:hidden;display:grid;grid-template-columns:repeat(4,1fr);background:linear-gradient(180deg,rgba(122,32,56,.95),rgba(86,21,41,.95));border-top:1px solid var(--gold2);border-bottom:1px solid var(--gold2)}
-.stat{padding:.75rem .4rem;text-align:center;border-left:1px solid rgba(232,185,162,.25)}
-.stat:first-child{border-left:0}
-.stat .v{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:2.5rem;line-height:1.05;letter-spacing:.04em}
-.stat .l{font-size:.75rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
-.stats::after{content:"";position:absolute;top:0;left:-40%;width:30%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.2),transparent);animation:sweep 5s ease-in-out infinite}
-@keyframes sweep{0%{left:-40%}60%,100%{left:130%}}
-
-/* ---------- Scrolling topics ---------- */
-.marquee{grid-column:1 / -1;overflow:hidden;border-top:1px solid rgba(232,185,162,.35);border-bottom:1px solid rgba(232,185,162,.35);padding:.45rem 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent)}
-.track{display:flex;width:max-content;animation:scroll 45s linear infinite}
-.grp{display:flex;align-items:center}
-.grp span{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:1.45rem;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);padding:0 1.4rem;white-space:nowrap}
-.grp i{font-style:normal;color:var(--gold2)}
-@keyframes scroll{to{transform:translateX(-50%)}}
-
-/* ---------- Contact bar ---------- */
-.contact{grid-column:1 / -1;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.8rem 2.2rem}
-.field span{display:block;font-size:.8rem;letter-spacing:.16em;font-weight:700;color:var(--gold2);text-transform:uppercase}
-.field div,.field a{font-family:'Cormorant Garamond',Georgia,serif;font-weight:600;font-size:1.6rem;color:var(--cream);text-decoration:none;transition:color .3s}
-.field a:hover{color:var(--gold)}
-.btns{display:flex;gap:1rem}
-.btn{position:relative;overflow:hidden;display:inline-block;padding:.9rem 2.4rem;border-radius:3rem;background:linear-gradient(180deg,#f4d1be,#b97f68);color:#3a0f1d;font-family:'Playfair Display',Georgia,serif;font-weight:700;font-size:1.15rem;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;transition:transform .3s,filter .3s;animation:pulse 2.4s ease-in-out infinite}
-.btn::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent);transform:skewX(-20deg);animation:btnsweep 3.5s ease-in-out infinite}
-.btn.alt{background:transparent;color:var(--gold);border:1px solid var(--gold2);animation:none}
-.btn.alt::after{display:none}
-.btn:hover{transform:translateY(-3px) scale(1.05);filter:brightness(1.1)}
-@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(232,185,162,.55)}50%{box-shadow:0 0 0 .9rem rgba(232,185,162,0)}}
-@keyframes btnsweep{0%{left:-60%}50%,100%{left:140%}}
-
-/* ---------- Phones and small screens: stack and scroll ---------- */
-@media(max-width:1000px){
-html{font-size:clamp(14px,3.8vw,18px)}
-main{grid-template-columns:1fr;grid-template-rows:auto;padding:1.8rem 1.1rem;gap:1.5rem}
-h1{font-size:2.7rem}
-.presenting{letter-spacing:.4em}
-.tagline{font-size:1.15rem;letter-spacing:.18em}
-.quote{font-size:1.4rem}
-.offer{grid-template-rows:auto auto}
-.cards{grid-template-columns:1fr;grid-template-rows:auto}
-.card{padding:1.2rem}
-.stats{grid-template-columns:1fr 1fr}
-.stat:nth-child(3){border-left:0}
-.stat:nth-child(n+3){border-top:1px solid rgba(232,185,162,.25)}
-.contact{flex-direction:column;align-items:flex-start}
-.btns{flex-wrap:wrap}
-}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
-</head>
-<body>
-<div class="bg"></div>
-<canvas id="net"></canvas>
-<div class="spot"></div>
-<div class="frame"></div>
-
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Palindrome Math Academy: clear mathematics explanations, practice worksheets and workbooks for Grades 6–10.">
+<meta name="theme-color" content="#090f25"><title>Palindrome Math Academy | From Basics to Brilliance</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css"></head><body>
+<div class="announcement">Mathematics becomes easier when concepts come first.</div>
+<header><a class="brand" href="#home"><span class="mark">P<small>∑</small></span><span><b>PALINDROME</b><small class="sub">MATH ACADEMY</small></span></a>
+<button class="menu" aria-label="Toggle navigation" aria-expanded="false" aria-controls="site-nav">☰</button>
+<nav id="site-nav" aria-label="Main navigation"><a href="#home">Home</a><a href="#resources">Free Resources</a><a href="#workbooks">Workbooks</a><a href="#approach">Our Approach</a><a href="#about">About</a><a class="navbutton" href="#contact">Get in Touch</a></nav></header>
 <main>
-<section class="hero">
-<div class="emblem-wrap r" style="--d:.1s"><div class="emblem"><b>P</b><small>12321</small></div></div>
-<div class="presenting r" style="--d:.2s">PRESENTING</div>
-<h1><span class="ln"><span>PALINDROME</span></span><span class="ln"><span>MATH ACADEMY</span></span></h1>
-<div class="tagline r" style="--d:.8s">From Basics to Brilliance</div>
-<div class="quote r" style="--d:1s"><span id="typed"></span><span class="cur"></span></div>
+<section class="hero" id="home"><div class="hero-grid"></div><div class="hero-copy"><div class="eyebrow">THINK CLEARLY. LEARN CONFIDENTLY.</div>
+<h1>From Basics<br>to <em>Brilliance.</em></h1><p>Build a stronger foundation in mathematics with clear explanations, purposeful practice and thoughtfully designed learning resources.</p>
+<div class="actions"><a class="goldbutton" href="#resources">Explore free resources</a><a class="plainlink" href="#workbooks">Explore workbooks</a></div>
+<div class="stats"><div><b>15+</b><small>Years of teaching experience</small></div><div><b>6–10</b><small>CBSE learning focus</small></div><div><b>Concepts</b><small>Before memorisation</small></div></div></div>
+<div class="art" aria-hidden="true"><div class="orbit"></div><div class="orbit second"></div><div class="formula"><small>THE BEAUTY OF MATHEMATICS</small><strong>a² + b² <em>=</em> c²</strong><p>Understand the why.<br>Then master the how.</p><div class="triangle"></div></div><span class="pi">π</span><span class="sigma">Σ</span><span class="root">√x</span><span class="infinity">∞</span></div>
 </section>
-
-<section class="offer">
-<div class="cards">
-<article class="card r" style="--d:.5s"><span class="no">01</span><span class="glyph">x&sup2;</span><h3>Personalised One-on-One Tuition</h3><p>Individual attention, online or offline, tailored to your child&rsquo;s pace.</p></article>
-<article class="card r" style="--d:.65s"><span class="no">02</span><span class="glyph">&sum;</span><h3>Small Group Sessions</h3><p>Collaborative learning in focused batches, online &amp; offline.</p></article>
-<article class="card r" style="--d:.8s"><span class="no">03</span><span class="glyph">&pi;</span><h3>Board Exam Preparation</h3><p>Structured revision and practice built around board exam patterns.</p></article>
-<article class="card r" style="--d:.95s"><span class="no">04</span><span class="glyph">&infin;</span><h3>Advanced Mathematics Learning</h3><p>Concept-first teaching that builds real mathematical confidence.</p></article>
-</div>
-<div class="stats r" style="--d:1.2s">
-<div class="stat"><div class="v" id="yrs">15+</div><div class="l">Years of Experience</div></div>
-<div class="stat"><div class="v">6&ndash;12</div><div class="l">Grades Covered</div></div>
-<div class="stat"><div class="v">IIT</div><div class="l">Madras Certified</div></div>
-<div class="stat"><div class="v">1:1</div><div class="l">&amp; Small Groups</div></div>
-</div>
-</section>
-
-<div class="marquee r" style="--d:1.3s"><div class="track">
-<div class="grp"><span>Algebra</span><i>&#10022;</i><span>Geometry</span><i>&#10022;</i><span>Trigonometry</span><i>&#10022;</i><span>Mensuration</span><i>&#10022;</i><span>Statistics</span><i>&#10022;</i><span>Probability</span><i>&#10022;</i><span>Coordinate Geometry</span><i>&#10022;</i><span>Number Systems</span><i>&#10022;</i><span>Calculus</span><i>&#10022;</i><span>Board Exam Practice</span><i>&#10022;</i></div>
-<div class="grp" aria-hidden="true"><span>Algebra</span><i>&#10022;</i><span>Geometry</span><i>&#10022;</i><span>Trigonometry</span><i>&#10022;</i><span>Mensuration</span><i>&#10022;</i><span>Statistics</span><i>&#10022;</i><span>Probability</span><i>&#10022;</i><span>Coordinate Geometry</span><i>&#10022;</i><span>Number Systems</span><i>&#10022;</i><span>Calculus</span><i>&#10022;</i><span>Board Exam Practice</span><i>&#10022;</i></div>
-</div></div>
-
-<section class="contact r" style="--d:1.4s" id="contact">
-<div class="field"><span>Location</span><div>Thiruvannamalai</div></div>
-<div class="field"><span>Email</span><a href="mailto:mohanraj.infinity@gmail.com">mohanraj.infinity@gmail.com</a></div>
-<div class="field"><span>Telegram</span><a href="https://t.me/mathmohan" target="_blank" rel="noopener">@mathmohan</a></div>
-<div class="field"><span>Availability</span><div>Monday &ndash; Saturday, flexible timings</div></div>
-<div class="btns"><a class="btn" href="https://t.me/mathmohan" target="_blank" rel="noopener">Enrol Now</a><a class="btn alt" href="mailto:mohanraj.infinity@gmail.com?subject=Enquiry%20-%20Palindrome%20Math%20Academy">Email Us</a></div>
-</section>
-</main>
-
-<script>
-(function(){
-var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-var root=document.documentElement;
-var mouse={x:-999,y:-999};
-
-/* Typed quote */
-var q=document.getElementById('typed');
-var text='\u201CExcellence, one equation at a time.\u201D';
-if(reduce){q.textContent=text;}else{
-setTimeout(function(){var i=0;var t=setInterval(function(){i++;q.textContent=text.slice(0,i);if(i>=text.length){clearInterval(t);}},55);},1500);
-}
-
-/* Years counter 0 to 15 */
-var y=document.getElementById('yrs');
-if(y&&!reduce){y.textContent='0+';
-setTimeout(function(){var n=0;var t=setInterval(function(){n++;y.textContent=n+'+';if(n>=15){clearInterval(t);}},85);},1500);}
-
-/* Mouse spotlight */
-window.addEventListener('mousemove',function(e){
-mouse.x=e.clientX;mouse.y=e.clientY;
-root.style.setProperty('--x',e.clientX+'px');
-root.style.setProperty('--y',e.clientY+'px');
-});
-
-/* 3D tilt and glow on cards */
-var cards=document.querySelectorAll('.card');
-for(var k=0;k<cards.length;k++){(function(c){
-c.addEventListener('mousemove',function(e){
-var r=c.getBoundingClientRect();var x=e.clientX-r.left;var yy=e.clientY-r.top;
-c.style.setProperty('--mx',x+'px');c.style.setProperty('--my',yy+'px');
-if(!reduce){var rx=((yy/r.height)-.5)*-8;var ry=((x/r.width)-.5)*8;
-c.style.transform='perspective(800px) rotateX('+rx+'deg) rotateY('+ry+'deg) translateY(-4px)';}
-});
-c.addEventListener('mouseleave',function(){c.style.transform='';});
-})(cards[k]);}
-
-/* Glowing network background */
-var cv=document.getElementById('net');
-if(cv&&!reduce){
-var ctx=cv.getContext('2d');var W=0,H=0,pts=[];
-function size(){
-var d=window.devicePixelRatio||1;W=window.innerWidth;H=window.innerHeight;
-cv.width=W*d;cv.height=H*d;cv.style.width=W+'px';cv.style.height=H+'px';
-ctx.setTransform(d,0,0,d,0,0);
-var n=Math.min(70,Math.floor(W*H/22000));pts=[];
-for(var i=0;i<n;i++){pts.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35});}
-}
-function draw(){
-ctx.clearRect(0,0,W,H);
-for(var i=0;i<pts.length;i++){
-var p=pts[i];p.x+=p.vx;p.y+=p.vy;
-if(p.x<0||p.x>W){p.vx*=-1;}
-if(p.y<0||p.y>H){p.vy*=-1;}
-ctx.beginPath();ctx.arc(p.x,p.y,1.7,0,6.283);ctx.fillStyle='rgba(232,185,162,.6)';ctx.fill();
-for(var j=i+1;j<pts.length;j++){
-var o=pts[j];var dx=p.x-o.x;var dy=p.y-o.y;var d2=dx*dx+dy*dy;
-if(d2<19600){ctx.strokeStyle='rgba(232,185,162,'+(0.17*(1-d2/19600))+')';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(o.x,o.y);ctx.stroke();}
-}
-var mx=p.x-mouse.x;var my=p.y-mouse.y;var md=mx*mx+my*my;
-if(md<32400){ctx.strokeStyle='rgba(248,220,203,'+(0.4*(1-md/32400))+')';ctx.beginPath();ctx.moveTo(p.x,p.y);ctx.lineTo(mouse.x,mouse.y);ctx.stroke();}
-}
-requestAnimationFrame(draw);
-}
-size();draw();
-window.addEventListener('resize',size);
-}
-})();
-</script>
-
-<!-- GOOGLE ANALYTICS: replace G-XXXXXXXXXX with your Measurement ID, or delete these lines if you skip tracking -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
-<script>
-window.dataLayer=window.dataLayer||[];
-function gtag(){dataLayer.push(arguments);}
-gtag('js',new Date());
-gtag('config','G-XXXXXXXXXX');
-</script>
-</body>
-</html>
+<section class="section intro"><div class="label">THE ACADEMY</div><div class="split"><h2>Mathematics is not<br> <em>just about answers.</em></h2><div><p>It is about patterns, reasoning and the confidence to solve something unfamiliar. At Palindrome Math Academy, learning begins with the basics and grows through understanding and consistent practice.</p><a class="underlink" href="#approach">Discover our approach</a></div></div></section>
+<section class="section resources" id="resources"><div class="label">LEARN & PRACTISE</div><div class="split heading"><h2>Resources that make<br> <em>concepts click.</em></h2><p>Start with a concept. Practise with purpose. Improve one step at a time.</p></div>
+<div class="cards"><article class="card dark"><span aria-hidden="true"><b>∑</b></span><div><small>PRACTICE LIBRARY</small><h3>Free Worksheets</h3><p>Topic-wise practice material to strengthen mathematical foundations.</p></div><a href="mailto:mohanraj.infinity@gmail.com?subject=Free%20Mathematics%20Worksheets">Request worksheets</a></article>
+<article class="card pale"><span aria-hidden="true"><b>π</b></span><div><small>CONCEPT CORNER</small><h3>Math Explanations</h3><p>Step-by-step explanations, examples and common mistakes made simple.</p></div><a href="mailto:mohanraj.infinity@gmail.com?subject=Math%20Learning%20Resources">Explore learning topics</a></article>
+<article class="card sand"><span aria-hidden="true"><b>▤</b></span><div><small>STRUCTURED LEARNING</small><h3>Workbooks</h3><p>Carefully organised practice for revision, reasoning and independent learning.</p></div><a href="#workbooks">View workbooks</a></article></div>
+<div class="grades"><small>LEARNING FOCUS</small><b><span>Grade 6</span><span>Grade 7</span><span>Grade 8</span><span>Grade 9</span><span>Grade 10</span></b></div></section>
+<section class="section workbook" id="workbooks"><div class="label">FEATURED WORKBOOK</div><div class="booklayout"><div class="bookstage"><div class="book"><small>PALINDROME MATH ACADEMY</small><label>GRADE 8 · MATHEMATICS</label><strong>POWERS<br><i>&</i><br>EXPONENTS</strong><p>A structured practice workbook</p><div class="xpower">xⁿ</div><footer>PRACTISE · REASON · APPLY</footer></div></div>
+<div class="bookcopy"><small>40-PAGE PRACTICE WORKBOOK</small><h2>Build confidence<br> with <em>exponents.</em></h2><p>A progressive Grade 8 workbook that moves from quick revision and worked examples to practice, reasoning, word problems and detailed solutions.</p>
+<ul><li>Quick reference and worked examples</li><li>Four progressive practice levels</li><li>Reasoning and real-life applications</li><li>Detailed worked solutions</li></ul>
+<a class="navbutton" href="mailto:mohanraj.infinity@gmail.com?subject=Grade%208%20Powers%20and%20Exponents%20Workbook%20Enquiry">Enquire about this workbook</a></div></div></section>
+<section class="approach" id="approach"><div class="section"><div class="label light">OUR LEARNING PHILOSOPHY</div><div class="split"><h2>Understand first.<br> <em>Excel with practice.</em></h2><p>Good mathematics learning is built step by step. Every stage has a purpose.</p></div>
+<div class="steps"><article><b aria-hidden="true">◉</b><h3>Understand</h3><p>Learn the meaning behind a concept, not just the formula.</p></article><article><b aria-hidden="true">✎</b><h3>Practise</h3><p>Build fluency through carefully graded questions.</p></article><article><b aria-hidden="true">⌁</b><h3>Reason</h3><p>Explain methods, identify errors and make connections.</p></article><article><b aria-hidden="true">↗</b><h3>Progress</h3><p>Apply learning independently with growing confidence.</p></article></div></div></section>
+<section class="section about" id="about"><div class="seal">P<small>∑</small></div><div><div class="label">ABOUT THE EDUCATOR</div><h2>Guided by experience.<br> <em>Driven by understanding.</em></h2><p>Palindrome Math Academy is shaped by more than 15 years of mathematics teaching experience, with a focus on making school mathematics clear, structured and approachable.</p><p>Our learning resources are designed to help students strengthen fundamentals, practise systematically and develop confidence in problem-solving.</p><small class="signature">PALINDROME MATH ACADEMY　·　FROM BASICS TO BRILLIANCE</small></div></section>
+<section class="contact" id="contact"><div class="label light">CONNECT WITH US</div><div class="split"><div><h2>Let's make<br> <em>maths make sense.</em></h2><p>For worksheet enquiries, workbook information and educational collaborations, get in touch.</p></div><div class="contactlinks"><a href="mailto:mohanraj.infinity@gmail.com"><small>EMAIL</small><b>mohanraj.infinity@gmail.com</b></a><a href="https://t.me/mathmohan" target="_blank" rel="noopener"><small>TELEGRAM</small><b>@mathmohan</b></a><div><small>LOCATION</small><b>Thiruvannamalai, Tamil Nadu, India</b></div></div></div></section>
+</main><footer><a class="brand" href="#home"><span class="mark">P<small>∑</small></span><span><b>PALINDROME</b><small class="sub">MATH ACADEMY</small></span></a><div class="foot-tag">FROM BASICS TO BRILLIANCE</div><div class="copyright">© <span id="year"></span> Palindrome Math Academy. All rights reserved.</div></footer>
+<script src="script.js"></script></body></html>
